@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Boca Juniors – Resultados</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1c2d;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #002f6c;
+      padding: 20px 10px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #f7c600;
+      font-size: 22px;
+    }
+    header p {
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    main {
+      padding: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #f7c600;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #002f6c;
+    }
+    .en-vivo {
+      color: #00ff6a;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 12px;
+      background: #002f6c;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+
+    /* MODO CELULAR */
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-bottom: 15px;
+        border: 2px solid #f7c600;
+        border-radius: 8px;
+        padding: 10px;
+        background: #081522;
+      }
+      td {
+        border: none;
+        text-align: left;
+        padding: 6px 0;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #f7c600;
+        display: block;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚽ Boca Juniors – Fútbol Masculino</h1>
+    <p>Resultados y próximos partidos</p>
+  </header>
+
+  <main>
+    <div id="lista-partidos"></div>
+  </main>
+
+  <footer>
+    Página creada por un hincha de Boca 💙💛💙
+  </footer>
+
+  <script>
+    // DATOS DE EJEMPLO
+    // En una versión real, esto se conecta a una API deportiva
+    const partidos = [
+      {
+        rival: "River Plate",
+        fecha: "2025-12-15",
+        hora: "18:00",
+        estado: "EN VIVO",
+        resultado: "2 - 1",
+        golesBoca: [
+          "Cavani 23'",
+          "Advíncula 58'"
+        ],
+        golesRival: [
+          "Colidio 41'"
+        ],
+        minutos: "63'"
+      },
+      {
+        rival: "Independiente",
+        fecha: "2025-12-10",
+        hora: "19:00",
+        estado: "Finalizado",
+        resultado: "1 - 0",
+        golesBoca: ["Merentiel 71'"],
+        golesRival: [],
+        minutos: "90'"
+      },
+      {
+        rival: "Racing Club",
+        fecha: "2025-12-20",
+        hora: "21:30",
+        estado: "Próximo",
+        resultado: "-",
+        golesBoca: [],
+        golesRival: [],
+        minutos: "-"
+      }
+    ];
+
+    // ORDENAR CRONOLÓGICAMENTE
+    partidos.sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+
+    const contenedor = document.getElementById("lista-partidos");
+
+    partidos.forEach(p => {
+      const card = document.createElement("div");
+      card.style.background = "#081522";
+      card.style.border = "2px solid #f7c600";
+      card.style.borderRadius = "12px";
+      card.style.padding = "15px";
+      card.style.marginBottom = "15px";
+
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>🟡 Boca Juniors vs ${p.rival}</strong>
+          <span class="${p.estado === 'EN VIVO' ? 'en-vivo' : ''}">${p.estado} ${p.estado === 'EN VIVO' ? p.minutos : ''}</span>
+        </div>
+        <div style="margin-top:5px; font-size:14px;">📅 ${p.fecha} ⏰ ${p.hora}</div>
+        <div style="margin-top:10px; font-size:20px; font-weight:bold;">${p.resultado}</div>
+        <div style="margin-top:8px;">
+          <strong>Boca:</strong> ${p.golesBoca.length ? p.golesBoca.join(" | ") : "-"}
+        </div>
+        <div>
+          <strong>${p.rival}:</strong> ${p.golesRival.length ? p.golesRival.join(" | ") : "-"}
+        </div>
+      `;
+
+      contenedor.appendChild(card);
+    });
